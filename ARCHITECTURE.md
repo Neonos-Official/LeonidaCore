@@ -1,28 +1,28 @@
-# Architettura di LeonidaCore
+# Architettura LeonidaCore
 
-```
- [ Applicazione target ]
-          |
-   [ Livello di traduzione ]   <- ricerca / futuro
-          |
-   [ Render Abstraction (IGfxBackend) ]
-        /            \
- [ Vulkan ]        [ D3D12 ]
-        \            /
-   [ Presentazione: frame pacing, ultrawide, HUD scaling ]
+```text
+[OBS Studio + sorgente capture-card / finestra]
+                   |
+        [OBS WebSocket v5 locale]
+                   |
+ [LeonidaCore OBS companion / CLI Windows]
+                   |
+     [config display + calcoli ultrawide]
+                   |
+ [backend Vulkan / D3D12: pianificato, non implementato]
 ```
 
 ## Moduli
 
 | Modulo | Responsabilità | Stato |
 |---|---|---|
-| `IGfxBackend` | Interfaccia comune per i backend grafici | scheletro |
-| `Config` | Caricamento impostazioni (res, FPS cap, FOV) | da fare |
-| `Present` | Frame pacing, VRR, ultrawide | da fare |
-| `Translate` | Traduzione istruzioni → host | ricerca |
+| `IGfxBackend` | Interfaccia comune per backend grafici | scheletro |
+| `Config` | Configurazione risoluzione, FPS cap e FOV | parser minimale esistente |
+| `display_math.h` | Calcolo Hor+ e utility frame limiter | implementato, non collegato a un rendering loop |
+| `obs_controller.*` | Client WebSocket OBS v5 locale: identificazione e richieste di base | implementazione Windows |
+| Preview/capture device | Acquisizione/preview diretta nel programma | non implementata; delegata a OBS |
+| `Translate` | Traduzione binari/istruzioni | ricerca, fuori dallo scopo dell'app |
 
-## Note realistiche
+## Sicurezza e ambito
 
-- Una ricompilazione "senza emulazione" non è gratuita: richiede ISA, formati binari e API di sistema ben documentati, e un lavoro enorme per titolo.
-- Le prestazioni "native" vanno dimostrate con benchmark, non dichiarate: evita claim di marketing finché non hai numeri.
-- Evita di nominare titoli specifici nella descrizione pubblica del repo: aumenta il rischio di segnalazioni DMCA.
+Il client si connette solo a `127.0.0.1:4455`. La password non è salvata nel file di configurazione; impostarla nella variabile d'ambiente `LEONIDA_OBS_PASSWORD`. Usare OBS e capture card per visualizzare/catturare il segnale video autorizzato; non accedere ai file o ai binari dei giochi su console.
