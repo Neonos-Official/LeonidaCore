@@ -1,0 +1,8 @@
+# Configurazione di LeonidaCore
+api = "vulkan"          # vulkan | d3d12
+width = 3440
+height = 1440
+unlock_framerate = true
+fps_cap = 0             # 0 = nessun limite
+ultrawide_fix = true
+base_fov = 90           # FOV orizzontale di riferimento a 16:9
